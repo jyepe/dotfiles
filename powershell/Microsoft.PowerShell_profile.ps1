@@ -198,6 +198,22 @@ function glow {
     }
 }
 
+# --- spf: superfile wrapper that cds to the last dir on quit ---
+# `cd_on_quit = true` (superfile config) makes superfile write the last
+# directory to %LOCALAPPDATA%\superfile\lastdir, but a child process can't
+# change the parent shell's working directory. This wrapper reads that file
+# after superfile exits and runs the `cd` it contains (goes through the
+# zoxide-wrapped cd). Calls `spf.exe` explicitly to bypass this function.
+# (added 2026-10-23)
+function spf {
+    $SPF_LAST_DIR_PATH = "$env:LOCALAPPDATA\superfile\lastdir"
+    spf.exe @args
+    if (Test-Path $SPF_LAST_DIR_PATH) {
+        Invoke-Expression (Get-Content -Path $SPF_LAST_DIR_PATH)
+        Remove-Item -Force $SPF_LAST_DIR_PATH
+    }
+}
+
 # --- Auto-list directory contents after every directory change ---
 # Wraps Set-Location so `cd`, `sl`, and the jyepe/desktop/docs shortcuts
 # all show the folder's contents automatically (no extra ls/dir needed).
