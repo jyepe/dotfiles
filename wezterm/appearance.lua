@@ -1,7 +1,7 @@
 local M = {}
 
 function M.apply_to_config(config)
-	-- Top tab bar: always visible so the active workspace is always visible.
+	-- Top tab bar: hidden (tab pills styled in tab_bar.lua if re-enabled)
 	config.enable_tab_bar = false
 	config.use_fancy_tab_bar = false
 	config.tab_bar_at_bottom = false

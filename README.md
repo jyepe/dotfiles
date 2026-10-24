@@ -9,10 +9,8 @@ dotfiles/
   nvim/                     # Neovim config (LazyVim distribution + customizations)
   wezterm/                   # Shared modular WezTerm configuration
     .wezterm.lua             # Root configuration loader
-    workspaces.lua           # Workspace startup and picker behavior
-    workspace_config.lua     # Local definition loading and validation
-    workspaces.local.example.lua
-    tab_bar.lua              # Workspace status and tab styling
+    keys.lua                 # Leader key bindings
+    tab_bar.lua              # Tab styling
   starship/starship.toml   # Starship prompt config
   neru/config.toml         # Neru key navigation & hotkey config
   herdr/config.toml        # Herdr terminal multiplexer config
@@ -88,47 +86,23 @@ Existing files at those targets are backed up to `*.bak` before linking.
 - **Starship**: ensure your PowerShell profile invokes Starship. If not, add
   `Invoke-Expression (&starship init powershell)` to your PowerShell profile.
 
-### Configure machine-local WezTerm workspaces
+### WezTerm shortcuts
 
-Workspaces are optional and machine-specific. WezTerm always starts with a
-`home` workspace rooted at your user directory.
+Everything goes through the leader key `Ctrl+Space` (2 second timeout), then:
 
-To add workspaces on a PC, create:
+- `t`: new tab
+- `w`: close current tab
+- `q`: close current pane
+- `1` through `8`: jump to a tab
+- `Tab` / `Shift+Tab`, or `n` / `p`: next / previous tab
+- `|` (shifted) / `-`: split right / split down
+- `z`: toggle pane zoom
+- `e`: rename the current tab
+- `s`: switch to the tab whose title matches what you type
+- `r`: reload the configuration
 
-`~/.config/wezterm/workspaces.local.lua`
-
-Use `wezterm/workspaces.local.example.lua` as the template:
-
-```lua
-return {
-  home = {
-    { name = "dotfiles", cwd = "C:/Users/your-name/dotfiles" },
-    { name = "personal", cwd = "C:/Users/your-name/Documents/personal" },
-  },
-  work = {
-    { name = "client", cwd = "D:/Work/client" },
-    { name = "docs", cwd = "D:/Work/docs" },
-  },
-}
-```
-
-Use forward slashes in Windows paths. The local file is outside this repository,
-so each PC can use different paths. WezTerm asks which profile to use when a
-window is created; the selected profile controls the workspace selector.
-
-Workspace and tab shortcuts:
-
-- `Ctrl+Space`, then `Space`: search and switch workspaces in the active profile
-- `Ctrl+Space`, then `c`: create/switch to a named workspace in the current directory
-- `Ctrl+Space`, then `m`: change the active workspace profile
-- `Ctrl+Space`, then `t`: new tab in the active workspace
-- `Ctrl+Space`, then `w`: close current tab
-- `Ctrl+Space`, then `1` through `8`: jump to a tab
-- `Ctrl+Space`, then `Tab` / `Shift+Tab`: next / previous tab
-
-Configured workspaces are persisted on disk in the local file and created only
-when selected. Selecting one whose directory does not exist leaves the current
-workspace active and shows a notification.
+New windows use WezTerm's built-in `Ctrl+Shift+Alt+n`; workspaces are not part
+of this config.
 
 ## Updating
 

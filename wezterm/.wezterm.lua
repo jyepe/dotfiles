@@ -15,17 +15,15 @@ local fonts = load_module("fonts")
 local colors = load_module("colors")
 local appearance = load_module("appearance")
 local keys = load_module("keys")
-local workspaces = load_module("workspaces")
 local tab_bar = load_module("tab_bar")
 
 -- Apply
 fonts.apply_to_config(config)
 colors.apply_to_config(config)
 appearance.apply_to_config(config)
-keys.apply_to_config(config, workspaces)
+keys.apply_to_config(config)
 
 -- Register event handlers
-workspaces.setup()
 tab_bar.setup()
 
 -- Force WezTerm reload after theme update

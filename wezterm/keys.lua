@@ -2,7 +2,7 @@ local wezterm = require("wezterm")
 
 local M = {}
 
-function M.apply_to_config(config, workspaces)
+function M.apply_to_config(config)
 	-- Leader key: Ctrl+Space, 2 second timeout
 	config.leader = { key = "Space", mods = "CTRL", timeout_milliseconds = 2000 }
 
@@ -17,10 +17,6 @@ function M.apply_to_config(config, workspaces)
 
 	-- Leader-driven key bindings
 	config.keys = {
-		-- Workspaces
-		{ key = "Space", mods = "LEADER", action = workspaces.selector_action() },
-		{ key = "c", mods = "LEADER", action = workspaces.create_action() },
-		{ key = "m", mods = "LEADER", action = workspaces.profile_selector_action() },
 		-- Tabs
 		{ key = "t", mods = "LEADER", action = wezterm.action.SpawnTab("DefaultDomain") },
 		{ key = "w", mods = "LEADER", action = wezterm.action.CloseCurrentTab({ confirm = true }) },
