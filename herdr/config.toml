@@ -30,6 +30,22 @@ key = "prefix+shift+e"
 type = "shell"
 command = "powershell -ExecutionPolicy Bypass -File \"C:\\Users\\jyepe\\Documents\\herdr-start-ils-stack.ps1\""
 
+[[keys.command]]
+key = "prefix+alt+g"
+type = "popup"
+command = "lazygit"
+description = "open lazygit"
+width = "80%"
+height = "80%"
+
+[[keys.command]]
+key = "prefix+f"
+type = "popup"
+command = "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\yepej\\dotfiles\\scripts\\herdr-spf.ps1\""
+description = "open superfile picker"
+width = "80%"
+height = "80%"
+
 [ui]
 status_indicators = "dots"
 mouse_capture = true
