@@ -24,7 +24,14 @@ function M.apply_to_config(config)
 	config.scrollback_lines = 10000
 
 	-- Shell
-	config.default_prog = { "pwsh" }
+	-- Store-installed pwsh sits behind an execution alias; use its explicit path
+	-- because WezTerm may not resolve the bare name and falls back to cmd.
+	local localappdata = os.getenv("LOCALAPPDATA")
+	if localappdata then
+		config.default_prog = { localappdata .. "\\Microsoft\\WindowsApps\\pwsh.exe", "-NoLogo" }
+	else
+		config.default_prog = { "pwsh", "-NoLogo" }
+	end
 end
 
 return M
